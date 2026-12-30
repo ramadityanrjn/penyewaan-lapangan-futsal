@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>FutsalArena — Sewa Lapangan Futsal Mudah & Cepat</title>
+    <title>FutsalArena — Sewa Lapangan Futsal Mudah &amp; Cepat</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -16,9 +16,9 @@
 <body class="antialiased font-sans bg-[#F4F8F6] text-slate-800 selection:bg-[#0E9B63] selection:text-white">
     <!-- NAVBAR -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#DCEBE3]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-            <!-- Brand Logo (Inline SVG) -->
-            <a href="#beranda" class="flex items-center gap-2.5 shrink-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 grid grid-cols-2 lg:grid-cols-3 items-center gap-4">
+            <!-- Brand Logo (Kiri) -->
+            <a href="#beranda" class="flex items-center gap-2.5 shrink-0 justify-self-start">
                 <svg class="w-8 h-8 text-[#0E9B63]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"/>
                     <path d="M12 6l4 2.5v4.5L12 16l-4-3V8.5L12 6z"/>
@@ -29,8 +29,8 @@
                 </span>
             </a>
 
-            <!-- Menu Links -->
-            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+            <!-- Menu Links (Tengah) -->
+            <nav class="hidden lg:flex items-center justify-center gap-7 text-sm font-medium text-slate-600 justify-self-center">
                 <a href="#beranda" class="text-[#0E9B63] font-semibold">Beranda</a>
                 <a href="#lapangan" class="hover:text-[#0E9B63] transition">Lapangan</a>
                 <a href="#jadwal" class="hover:text-[#0E9B63] transition">Jadwal</a>
@@ -38,36 +38,45 @@
                 <a href="#tentang" class="hover:text-[#0E9B63] transition">Tentang</a>
             </nav>
 
-            <!-- Auth & CTA -->
-            <div class="flex items-center gap-3 shrink-0">
+            <!-- Auth & CTA (Kanan) -->
+            <div class="flex items-center gap-2.5 shrink-0 justify-self-end">
                 @if (Route::has('login'))
-                    @auth
-                        @if (auth()->user()->role === 'admin')
-                            <a href="{{ route('dashboard') }}" class="hidden sm:inline-flex text-sm font-medium text-slate-700 hover:text-[#0E9B63] transition">
-                                Dashboard
+                    <nav class="flex items-center gap-2" aria-label="Authentication">
+                        @auth
+                            @if (auth()->user()->role === 'admin')
+                                <a href="{{ route('dashboard') }}" wire:navigate
+                                class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-[#F4F8F6] hover:text-[#0E9B63] transition">
+                                    Dashboard
+                                </a>
+                            @endif
+
+                            <a href="{{ route('profile') }}" wire:navigate
+                            class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-[#F4F8F6] hover:text-[#0E9B63] transition">
+                                Profile
                             </a>
-                        @endif
-                        <a href="{{ route('profile') }}" class="hidden sm:inline-flex text-sm font-medium text-slate-700 hover:text-[#0E9B63] transition">
-                            Profile
-                        </a>
-                    @else
-                        <a href="{{ route('login') }}" class="hidden sm:inline-flex text-sm font-medium text-slate-700 hover:text-[#0E9B63] transition">
-                            Log in
-                        </a>
-                        @if (Route::has('register'))
-                            <a href="{{ route('register') }}" class="hidden lg:inline-flex text-sm font-medium text-slate-700 hover:text-[#0E9B63] transition">
-                                Register
+                        @else
+                            <a href="{{ route('login') }}" wire:navigate
+                            class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-[#F4F8F6] hover:text-[#0E9B63] transition">
+                                Log in
                             </a>
-                        @endif
-                    @endauth
+
+                            @if (Route::has('register'))
+                                <a href="{{ route('register') }}" wire:navigate
+                                class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-[#F4F8F6] hover:text-[#0E9B63] transition">
+                                    Register
+                                </a>
+                            @endif
+                        @endauth
+                    </nav>
                 @endif
 
-                <a href="#jadwal" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#0E9B63] text-white text-sm font-semibold shadow-sm hover:bg-[#0A7D50] transition">
+                <a href="#jadwal" class="inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-xl bg-[#0E9B63] text-white text-sm font-semibold shadow-sm hover:bg-[#0A7D50] transition">
                     Booking Sekarang
                 </a>
             </div>
         </div>
     </header>
+
 
     <!-- HERO SECTION -->
     <section id="beranda" class="relative overflow-hidden bg-gradient-to-br from-[#F4F8F6] via-[#EAF4EF] to-[#DDF0E6] border-b border-[#DCEBE3]">
@@ -178,7 +187,7 @@
                             </p>
                         </div>
                         <div class="flex items-center gap-2.5">
-                            <a href="{{ Route::has('login') ? route('login') : '#jadwal' }}" class="flex-1 text-center py-2.5 px-4 rounded-xl bg-[#0E9B63] hover:bg-[#0A7D50] text-white text-sm font-semibold transition">
+                            <a href="{{ Route::has('login') ? route('login') : '#jadwal' }}" wire:navigate class="flex-1 text-center py-2.5 px-4 rounded-xl bg-[#0E9B63] hover:bg-[#0A7D50] text-white text-sm font-semibold transition">
                                 Pesan Lapangan
                             </a>
                             <span class="px-3 py-2 rounded-xl bg-amber-100 text-amber-800 text-xs font-semibold shrink-0">
@@ -203,7 +212,7 @@
                                 Rp 160.000 <span class="text-sm font-normal text-slate-500">/ Jam</span>
                             </p>
                         </div>
-                        <a href="{{ Route::has('login') ? route('login') : '#jadwal' }}" class="w-full text-center py-2.5 px-4 rounded-xl bg-[#0E9B63] hover:bg-[#0A7D50] text-white text-sm font-semibold transition">
+                        <a href="{{ Route::has('login') ? route('login') : '#jadwal' }}" wire:navigate class="w-full text-center py-2.5 px-4 rounded-xl bg-[#0E9B63] hover:bg-[#0A7D50] text-white text-sm font-semibold transition">
                             Pesan Lapangan
                         </a>
                     </div>
@@ -224,7 +233,7 @@
                                 Rp 120.000 <span class="text-sm font-normal text-slate-500">/ Jam</span>
                             </p>
                         </div>
-                        <a href="{{ Route::has('login') ? route('login') : '#jadwal' }}" class="w-full text-center py-2.5 px-4 rounded-xl bg-[#0E9B63] hover:bg-[#0A7D50] text-white text-sm font-semibold transition">
+                        <a href="{{ Route::has('login') ? route('login') : '#jadwal' }}" wire:navigate class="w-full text-center py-2.5 px-4 rounded-xl bg-[#0E9B63] hover:bg-[#0A7D50] text-white text-sm font-semibold transition">
                             Pesan Lapangan
                         </a>
                     </div>
