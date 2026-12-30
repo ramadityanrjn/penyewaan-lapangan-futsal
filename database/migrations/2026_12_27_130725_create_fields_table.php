@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('fields_name');
             $table->enum('type', ['vinyl', 'synthetic_grass']);
-            $table->int('price_per_hour');
-            $table->boolean('is_active')->default('true');
+            $table->integer('price_per_hour');
+            $table->boolean('is_active')->default(true);
             $table->string('photo')->nullable();
             $table->timestamps();
         });
