@@ -1,0 +1,67 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Facades\DB;
+
+class Booking extends Model
+{
+    protected $fillable = [
+        'code', 'user_id', 'guest_name', 'guest_phone', 'source', 'field_id',
+        'play_date', 'start_time', 'end_time', 'price_per_hour', 'total_price',
+        'dp_amount', 'status', 'expires_at', 'checked_in_at', 'cancelled_at', 'payment_option',
+    ];
+    protected $casts = [
+        'play_date' => 'date', 'expires_at' => 'datetime',
+        'checked_in_at' => 'datetime', 'cancelled_at' => 'datetime',
+        'payment_option' => 'string',
+    ];
+
+    public function user(): BelongsTo { 
+        return $this->belongsTo(User::class); 
+    }
+
+    public function field(): BelongsTo { 
+        return $this->belongsTo(Field::class); 
+    }
+
+    public function slots(): HasMany {
+        return $this->hasMany(BookingSlot::class); 
+    }
+
+    public function payments(): HasMany { 
+        return $this->hasMany(Payment::class); 
+    }
+
+    public function refund(): HasOne {
+        return $this->hasOne(Refund::class); 
+    }
+    
+    public function reschedules(): HasMany {
+        return $this->hasMany(BookingReschedule::class); 
+    }
+
+    public static function releaseExpired(): void {
+        static::where('status', 'pending_payment')
+            ->where('expires_at', '<=', now())
+            ->pluck('id')
+            ->each(fn ($id) => DB::transaction(function () use ($id) {
+                $booking = static::lockForUpdate()->find($id);
+
+                if ($booking?->status !== 'pending_payment') {
+                    return;
+                }
+
+                $booking->update(['status' => 'expired']);
+                $booking->slots()->delete();
+
+                \App\Models\Payment::where('booking_id', $booking->id)
+                    ->where('status', 'pending')
+                    ->update(['status' => 'failed']);
+            }));
+    }
+}
