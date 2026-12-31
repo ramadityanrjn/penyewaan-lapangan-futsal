@@ -16,24 +16,16 @@ new #[Layout('layouts.guest')] class extends Component
     public function login(): void
     {
         $this->validate();
-
         $this->form->authenticate();
-
         Session::regenerate();
 
-        $role = Auth::user()?->role;
-
-        if ($role === 'admin') {
-            $this->redirectIntended(default: route('dashboard', absolute: false), navigate: true);
-
+        if (auth()->user()->isAdmin()) {
+            session()->forget('url.intended');
+            $this->redirect('/admin', navigate: true);
             return;
         }
 
-        if ($role === 'customer') {
-            $this->redirectIntended(default: route('sewafutsal', absolute: false), navigate: true);
-
-            return;
-        }
+        $this->redirectIntended(default: '/', navigate: true);
 
         Auth::logout();
         Session::invalidate();

@@ -15,7 +15,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Models\User::forceCreate([
+        User::forceCreate([
             'name' => 'Admin',
             'email' => 'admin@futsal.test',
             'phone' => '081234567890',
@@ -23,5 +23,7 @@ class DatabaseSeeder extends Seeder
             'role' => 'admin',
             'email_verified_at' => now(),
         ]);
+        
+        $this->call(FieldSeeder::class);
     }
 }

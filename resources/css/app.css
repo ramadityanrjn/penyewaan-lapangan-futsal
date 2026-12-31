@@ -1,3 +1,12 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+@layer components {
+    .admin-content table { @apply rounded-2xl overflow-hidden border border-[#DCEBE3]; }
+    .admin-content th { @apply bg-[#EAF4EF] px-4 py-3 text-xs font-bold uppercase text-slate-600; }
+    .admin-content td { @apply px-4 py-3; }
+    .admin-content form { @apply rounded-2xl border border-[#DCEBE3]; }
+    .admin-content input:not([type="checkbox"]),
+    .admin-content select { @apply rounded-xl border-[#DCEBE3] text-sm focus:border-[#0E9B63] focus:ring-[#0E9B63]; }
+    .admin-content button.bg-green-600 { @apply rounded-xl bg-[#0E9B63] text-sm font-semibold hover:bg-[#0A7D50]; }
+}

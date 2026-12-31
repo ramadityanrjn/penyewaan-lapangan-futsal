@@ -21,8 +21,8 @@ class FieldSeeder extends Seeder
 
         foreach ($fields as [$name, $type, $price]) {
             \App\Models\Field::updateOrCreate(
-                ['name' => $name],
-                ['surface_type' => $type, 'price_per_hour' => $price],
+                ['fields_name' => $name],
+                ['type' => $type, 'price_per_hour' => $price],
             );
         }
     }
