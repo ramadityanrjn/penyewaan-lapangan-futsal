@@ -6,41 +6,79 @@ use App\Models\Booking;
 use App\Models\Field;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
+use Illuminate\Support\Facades\Storage;
+use Livewire\WithFileUploads;
 
 #[Layout('components.layouts.admin')]
 class Fields extends Component
 {
+    use WithFileUploads;   // di dalam class
+
     public ?int $editingId = null;
-    public string $name = '';
-    public string $surface_type = 'synthetic_grass';
+    public string $fields_name = '';
+    public string $type = 'synthetic_grass';
     public $price_per_hour = '';
     public bool $is_active = true;
+    public $photo = null;
+
+    public bool $showModal = false;
+
+    public function openCreate(): void
+    {
+        $this->clear();
+        $this->showModal = true;
+    }
+
+    public function closeModal(): void
+    {
+        $this->clear();
+    }
 
     public function edit(int $id): void
     {
         $field = Field::findOrFail($id);
+
         $this->resetValidation();
+
         $this->editingId = $field->id;
-        $this->name = $field->name;
-        $this->surface_type = $field->surface_type;
-        $this->price_per_hour = (int) $field->price_per_hour;
+        $this->fields_name = $field->fields_name;
+        $this->type = $field->type;
+        $this->price_per_hour = $field->price_per_hour;
         $this->is_active = (bool) $field->is_active;
+        $this->photo = null;
+
+        $this->showModal = true;
     }
 
     public function save(): void
     {
         $data = $this->validate([
-            'name' => ['required', 'string', 'max:100'],
-            'surface_type' => ['required', 'in:vinyl,synthetic_grass'],
+            'fields_name' => ['required', 'string', 'max:100'],
+            'type' => ['required', 'in:vinyl,synthetic_grass'],
             'price_per_hour' => ['required', 'integer', 'min:1000'],
             'is_active' => ['boolean'],
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
 
-        $field = $this->editingId ? Field::findOrFail($this->editingId) : new Field;
+        $field = $this->editingId
+            ? Field::findOrFail($this->editingId)
+            : new Field;
+
+        unset($data['photo']);
+
+        if ($this->photo) {
+            if ($field->photo) {
+                Storage::disk('public')->delete($field->photo);
+            }
+
+            $data['photo'] = $this->photo->store('fields', 'public');
+        }
+
         $field->forceFill($data)->save();
 
         $this->clear();
-        session()->flash('success', 'Data lapangan disimpan.');
+
+        session()->flash('success', 'Data lapangan berhasil disimpan.');
     }
 
     public function delete(int $id): void
