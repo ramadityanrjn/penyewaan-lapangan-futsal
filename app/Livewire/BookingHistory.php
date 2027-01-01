@@ -23,7 +23,11 @@ class BookingHistory extends Component
         Booking::releaseExpired();
 
         return view('livewire.booking-history', [
-            'bookings' => Booking::with('field')->where('user_id', Auth::id())->latest()->get(),
+            'bookings' => Booking::with('field')
+                ->withSum(['payments as paid_total' => fn ($q) => $q->where('status', 'paid')], 'amount')
+                ->where('user_id', Auth::id())
+                ->latest()
+                ->get(),
         ]);
     }
 }

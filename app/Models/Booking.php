@@ -64,6 +64,7 @@ class Booking extends Model
                     ->update(['status' => 'failed']);
             }));
     }
+
     public function paidAmount(): int
     {
         return (int) $this->payments()->where('status', 'paid')->sum('amount');
@@ -72,6 +73,19 @@ class Booking extends Model
     public function remaining(): int
     {
         return max(0, $this->total_price - $this->paidAmount());
+    }
+
+    public function paymentLabel(): string
+    {
+        return match ($this->status) {
+            'pending_payment' => 'Menunggu Pembayaran',
+            'expired' => 'Kedaluwarsa',
+            'cancelled' => 'Dibatalkan',
+            'no_show' => 'Tidak Hadir',
+            default => $this->total_price > (int) ($this->paid_total ?? $this->paidAmount())
+                ? 'Menunggu Pelunasan'
+                : 'Lunas',
+        };
     }
 
     // tutup booking yang jam mainnya sudah selesai
