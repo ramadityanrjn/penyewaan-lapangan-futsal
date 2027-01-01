@@ -1,12 +1,12 @@
 <?php
 
-namespace App\View\Components;
+namespace App\View\Components\Admin;
 
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
-class layouts.landing extends Component
+class action extends Component
 {
     /**
      * Create a new component instance.
@@ -21,6 +21,6 @@ class layouts.landing extends Component
      */
     public function render(): View|Closure|string
     {
-        return view('components.layouts.landing');
+        return view('components.admin.action');
     }
 }

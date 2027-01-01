@@ -1,6 +1,35 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+/* Pagination Livewire */
+nav[aria-label="Pagination Navigation"] button,
+nav[aria-label="Pagination Navigation"] a,
+nav[aria-label="Pagination Navigation"] span {
+    background-color: #ffffff !important;
+    color: #475569 !important;
+    border-color: #DCEBE3 !important;
+}
+
+/* Halaman aktif */
+nav[aria-label="Pagination Navigation"] [aria-current="page"],
+nav[aria-label="Pagination Navigation"] [aria-current="page"] span {
+    background-color: #0E9B63 !important;
+    color: #ffffff !important;
+    border-color: #0E9B63 !important;
+}
+
+/* Hover */
+nav[aria-label="Pagination Navigation"] a:hover {
+    background-color: #E8F7EF !important;
+    color: #0E9B63 !important;
+}
+
+/* Tombol disabled */
+nav[aria-label="Pagination Navigation"] button:disabled {
+    background-color: #F8FAFC !important;
+    color: #CBD5E1 !important;
+    cursor: not-allowed;
+}
 @layer components {
     .admin-content table { @apply rounded-2xl overflow-hidden border border-[#DCEBE3]; }
     .admin-content th { @apply bg-[#EAF4EF] px-4 py-3 text-xs font-bold uppercase text-slate-600; }

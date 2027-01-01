@@ -19,6 +19,37 @@ class Maintenances extends Component
     public string $ends_at = '';
     public string $reason = '';
 
+    public bool $showModal = false;
+
+    public function openModal(): void
+    {
+        $this->reset([
+            'editingId',
+            'field_id',
+            'starts_at',
+            'ends_at',
+            'reason',
+        ]);
+
+        $this->resetValidation();
+
+        $this->showModal = true;
+    }
+
+    public function clear(): void
+    {
+        $this->reset([
+            'editingId',
+            'field_id',
+            'starts_at',
+            'ends_at',
+            'reason',
+        ]);
+
+        $this->resetValidation();
+        $this->showModal = false;
+    }
+
     public function edit(int $id): void
     {
         $closure = FieldMaintenance::findOrFail($id);
@@ -28,6 +59,8 @@ class Maintenances extends Component
         $this->starts_at = Carbon::parse($closure->starts_at)->format('Y-m-d\TH:i');
         $this->ends_at = Carbon::parse($closure->ends_at)->format('Y-m-d\TH:i');
         $this->reason = (string) $closure->reason;
+
+        $this->showModal = true;
     }
 
     public function save(): void
@@ -70,6 +103,18 @@ class Maintenances extends Component
 
         $this->clear();
         session()->flash('success', 'Jadwal penutupan disimpan.');
+
+        $this->showModal = false;
+
+        // $this->reset([
+        //     'editingId',
+        //     'field_id',
+        //     'starts_at',
+        //     'ends_at',
+        //     'reason',
+        // ]);
+
+        // $this->resetValidation();
     }
 
     public function delete(int $id): void
@@ -79,19 +124,13 @@ class Maintenances extends Component
         session()->flash('success', 'Jadwal penutupan dihapus.');
     }
 
-    public function clear(): void
-    {
-        $this->reset();
-        $this->resetValidation();
-    }
-
     public function render()
     {
         $fields = Field::orderBy('id')->get();
 
         return view('livewire.admin.maintenances', [
             'fields' => $fields,
-            'names' => $fields->pluck('name', 'id'),
+            'names' => $fields->pluck('fields_name', 'id'),
             'closures' => FieldMaintenance::orderByDesc('starts_at')->get(),
         ]);
     }

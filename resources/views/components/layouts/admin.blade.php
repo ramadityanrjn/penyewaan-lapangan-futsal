@@ -17,7 +17,7 @@
 
             <main class="admin-content flex-1 overflow-auto p-6 sm:p-8">
                 {{ $slot }}
-            </main>
+            <main>
         </div>
     </div>
 </body>

@@ -1,9 +1,12 @@
 @php
     $menus = [
-        ['admin.fields', 'Fields', 'M4 5h16v14H4zM12 5v14M12 9a3 3 0 100 6 3 3 0 000-6z'],
-        ['admin.bookings', 'Bookings', 'M8 3v4M16 3v4M4 9h16M5 5h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z'],
+        ['admin.dashboard', 'Dashboard', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],
+        ['admin.bookings', 'Bookings', 'M8 3v4M16 3v4M4 9h16M4 5h16v16H4z'],
+        ['admin.payments', 'Pembayaran', 'M3 6h18v12H3zM3 10h18'],
+        ['admin.fields', 'Fields', 'M4 5h16v14H4zM12 5v14'],
         ['admin.closures', 'Maintenance', 'M14.7 6.3a4 4 0 00-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 005.4-5.4l-2.5 2.5-3-3z'],
-        ['admin.users', 'Users', 'M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM22 21v-2a4 4 0 00-3-3.9'],
+        ['admin.users', 'Users', 'M12 11a4 4 0 100-8 4 4 0 000 8zM4 21v-2a4 4 0 014-4h8a4 4 0 014 4v2'],
+        ['admin.reports', 'Laporan', 'M5 21V10M12 21V3M19 21v-7'],
     ];
 @endphp
 
