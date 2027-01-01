@@ -169,6 +169,25 @@
                                 @enderror
                             </div>
 
+                            <div class="sm:col-span-2">
+                                <label class="mb-2 block text-sm font-semibold text-gray-700">
+                                    Deskripsi Lapangan
+                                </label>
+                                <textarea
+                                    wire:model="description"
+                                    rows="3"
+                                    placeholder="Contoh: Lapangan futsal dengan rumput sintetis berkualitas dan fasilitas lengkap."
+                                    class="w-full rounded-xl border-gray-300 px-4 py-2.5 text-sm
+                                        focus:border-emerald-500 focus:ring-emerald-500"
+                                ></textarea>
+                                @error('description')
+                                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                                @enderror
+                                <p class="mt-1 text-xs text-gray-400">
+                                    Maksimal 2000 karakter.
+                                </p>
+                            </div>
+
                             {{-- Permukaan --}}
                             <div>
                                 <label class="mb-2 block text-sm font-semibold text-gray-700">

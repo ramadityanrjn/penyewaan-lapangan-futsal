@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Field extends Model
 {
-    protected $fillable = ['fields_name', 'surface_type', 'price_per_hour', 'is_active', 'photo'];
+    protected $fillable = ['fields_name', 'surface_type', 'price_per_hour', 'is_active', 'photo', 'description'];
     protected $casts = ['is_active' => 'boolean'];
 
     public function bookings(): HasMany { 

@@ -64,4 +64,26 @@ class Booking extends Model
                     ->update(['status' => 'failed']);
             }));
     }
+    public function paidAmount(): int
+    {
+        return (int) $this->payments()->where('status', 'paid')->sum('amount');
+    }
+
+    public function remaining(): int
+    {
+        return max(0, $this->total_price - $this->paidAmount());
+    }
+
+    // tutup booking yang jam mainnya sudah selesai
+    public static function closeFinished(): void
+    {
+        static::where('status', 'checked_in')
+            ->where(fn ($q) => $q->whereDate('play_date', '<', today())
+                ->orWhere(fn ($q) => $q->whereDate('play_date', today())
+                    ->where('end_time', '<=', now()->format('H:i:s'))))
+            ->get()
+            ->each(fn (Booking $b) => $b->update([
+                'status' => $b->remaining() > 0 ? 'awaiting_settlement' : 'completed',
+            ]));
+    }
 }

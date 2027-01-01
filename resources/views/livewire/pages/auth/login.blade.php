@@ -26,12 +26,6 @@ new #[Layout('layouts.guest')] class extends Component
         }
 
         $this->redirectIntended(default: '/', navigate: true);
-
-        Auth::logout();
-        Session::invalidate();
-        Session::regenerateToken();
-
-        $this->addError('form.email', 'Role akun tidak dikenali.');
     }
 }; ?>
 

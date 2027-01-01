@@ -6,7 +6,7 @@
         <select wire:model="field_id" class="rounded border-gray-300">
             <option value="">Pilih lapangan</option>
             @foreach ($fields as $field)
-                <option value="{{ $field->id }}">{{ $field->name }}</option>
+                <option value="{{ $field->id }}">{{ $field->fields_name }}</option>
             @endforeach
         </select>
         <input type="datetime-local" wire:model="starts_at" class="rounded border-gray-300">

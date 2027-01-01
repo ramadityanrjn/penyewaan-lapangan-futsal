@@ -1,26 +1,23 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use Illuminate\Http\Request;
 use App\Livewire\Admin;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 
-Route::view('/', 'welcome');
+Route::get('/', \App\Livewire\LandingPage::class)->name('home');
+Route::get('/jadwal', \App\Livewire\SchedulePage::class)->name('schedule');
 
-Route::view('profile', 'profile')
-    ->middleware(['auth'])
-    ->name('profile');
-
-Route::view('sewafutsal', 'welcome')
-    ->middleware(['auth', 'verified', 'role:customer'])
-    ->name('sewafutsal');
-    
-Route::middleware(['auth', 'verified', 'role:customer'])->group(function () {
-    // route pelanggan
-});
+Route::view('profile', 'profile')->middleware('auth')->name('profile');
 
 Route::get('dashboard', function (Request $request) {
     return redirect($request->user()->isAdmin() ? '/admin' : '/');
 })->middleware('auth')->name('dashboard');
+
+Route::middleware(['auth', 'role:customer'])->group(function () {
+    Route::get('/booking/{field?}', \App\Livewire\BookingPage::class)->name('booking.create');
+    Route::get('/riwayat', \App\Livewire\BookingHistory::class)->name('bookings.index');
+});
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', Admin\Dashboard::class)->name('dashboard');
@@ -29,5 +26,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/pengguna', Admin\Users::class)->name('users');
     Route::get('/booking', Admin\Bookings::class)->name('bookings');
 });
+
+Route::post('/midtrans/notification', [\App\Http\Controllers\MidtransController::class, 'notification']);
 
 require __DIR__.'/auth.php';

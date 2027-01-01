@@ -30,10 +30,8 @@ new #[Layout('layouts.guest')] class extends Component
 
         $validated['password'] = Hash::make($validated['password']);
 
-        event(new Registered($user = User::create($validated)));
-
-        // Auth::login($user);
-
+        event(new Registered(User::create($validated)));
+        session()->flash('status', 'Registrasi berhasil, silakan login.');
         $this->redirect(route('login', absolute: false), navigate: true);
     }
 }; ?>

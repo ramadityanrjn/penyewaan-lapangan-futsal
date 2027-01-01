@@ -20,6 +20,7 @@ class Fields extends Component
     public $price_per_hour = '';
     public bool $is_active = true;
     public $photo = null;
+    public string $description = '';
 
     public bool $showModal = false;
 
@@ -42,6 +43,7 @@ class Fields extends Component
 
         $this->editingId = $field->id;
         $this->fields_name = $field->fields_name;
+        $this->description = $field->description ?? '';
         $this->type = $field->type;
         $this->price_per_hour = $field->price_per_hour;
         $this->is_active = (bool) $field->is_active;
@@ -54,6 +56,7 @@ class Fields extends Component
     {
         $data = $this->validate([
             'fields_name' => ['required', 'string', 'max:100'],
+            'description' => ['nullable', 'string', 'max:2000'],
             'type' => ['required', 'in:vinyl,synthetic_grass'],
             'price_per_hour' => ['required', 'integer', 'min:1000'],
             'is_active' => ['boolean'],
