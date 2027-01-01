@@ -25,133 +25,83 @@
     <x-admin.flash />
 
     {{-- Tabel Lapangan --}}
-    <div class="overflow-hidden rounded-2xl border border-gray-200
-                bg-white shadow-sm">
-        <div class="border-b border-gray-200 px-6 py-5">
-            <h2 class="text-lg font-bold text-gray-900">
-                Daftar Lapangan
-            </h2>
-            <p class="mt-1 text-sm text-gray-500">
-                Informasi seluruh lapangan yang terdaftar.
-            </p>
-        </div>
+    <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
         <div class="overflow-x-auto">
-            <table class="w-full min-w-[700px] text-left text-sm">
-                <thead class="bg-gray-50">
+            <table class="w-full text-sm text-left">
+                <thead class="bg-gray-100 border-b border-gray-200">
                     <tr>
-                        <th class="px-6 py-4 font-semibold text-gray-600">
-                            Lapangan
+                        <th class="px-5 py-4 font-semibold text-gray-700">
+                            Nama Lapangan
                         </th>
-                        <th class="px-6 py-4 font-semibold text-gray-600">
+                        <th class="px-5 py-4 font-semibold text-gray-700">
                             Jenis Permukaan
                         </th>
-                        <th class="px-6 py-4 font-semibold text-gray-600">
+                        <th class="px-5 py-4 font-semibold text-gray-700">
                             Harga / Jam
                         </th>
-                        <th class="px-6 py-4 font-semibold text-gray-600">
+                        <th class="px-5 py-4 font-semibold text-gray-700">
                             Status
                         </th>
-                        <th class="px-6 py-4 text-right font-semibold text-gray-600">
+                        <th class="px-5 py-4 font-semibold text-gray-700 text-center">
                             Aksi
                         </th>
                     </tr>
                 </thead>
+
                 <tbody class="divide-y divide-gray-100">
                     @forelse ($fields as $field)
-                        <tr wire:key="field-{{ $field->id }}"
-                            class="transition hover:bg-gray-50">
-
-                            {{-- Nama Lapangan --}}
-                            <td class="px-6 py-4">
-                                <div class="font-semibold text-gray-900">
-                                    {{ $field->fields_name }}
-                                </div>
-                                <div class="mt-1 text-xs text-gray-400">
-                                    ID Lapangan: #{{ $field->id }}
-                                </div>
+                        <tr wire:key="field-{{ $field->id }}" class="hover:bg-gray-50 transition">
+                            <td class="px-5 py-4 font-medium text-gray-800">
+                                {{ $field->fields_name }}
                             </td>
 
-                            {{-- Jenis Permukaan --}}
-                            <td class="px-6 py-4 text-gray-600">
-                                {{ $field->type === 'vinyl'
-                                    ? 'Vinyl'
-                                    : 'Rumput Sintetis' }}
+                            <td class="px-5 py-4 text-gray-600">
+                                {{ $field->type === 'vinyl' ? 'Vinyl' : 'Rumput Sintetis' }}
                             </td>
 
-                            {{-- Harga --}}
-                            <td class="px-6 py-4 font-medium text-gray-700">
-                                Rp{{ number_format($field->price_per_hour, 0, ',', '.') }}
+                            <td class="px-5 py-4 text-gray-600">
+                                Rp {{ number_format($field->price_per_hour, 0, ',', '.') }}
                             </td>
 
-                            {{-- Status --}}
-                            <td class="px-6 py-4">
+                            <td class="px-5 py-4">
                                 @if ($field->is_active)
-                                    <span class="inline-flex items-center gap-1.5
-                                                 rounded-full bg-emerald-50 px-3 py-1
-                                                 text-xs font-semibold text-emerald-700">
-                                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                                    <span class="px-3 py-1 text-xs font-medium rounded-full bg-emerald-100 text-emerald-700">
                                         Aktif
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center gap-1.5
-                                                 rounded-full bg-gray-100 px-3 py-1
-                                                 text-xs font-semibold text-gray-500">
-                                        <span class="h-1.5 w-1.5 rounded-full bg-gray-400"></span>
+                                    <span class="px-3 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-600">
                                         Nonaktif
                                     </span>
                                 @endif
                             </td>
 
-                            {{-- Aksi --}}
-                            <td class="px-6 py-4">
-                                <div class="flex justify-end gap-2">
-                                    <button
-                                        type="button"
-                                        wire:click="edit({{ $field->id }})"
-                                        class="rounded-lg bg-blue-50 px-3 py-2
-                                               text-xs font-semibold text-blue-700
-                                               transition hover:bg-blue-100"
-                                    >
+                            <td class="px-5 py-4">
+                                <div class="flex justify-center gap-2">
+                                    <x-admin.action wire:click="edit({{ $field->id }})">
                                         Ubah
-                                    </button>
-                                    <button
-                                        type="button"
+                                    </x-admin.action>
+
+                                    <x-admin.action
+                                        type="delete"
                                         wire:click="delete({{ $field->id }})"
-                                        wire:confirm="Yakin ingin menghapus lapangan ini?"
-                                        class="rounded-lg bg-red-50 px-3 py-2
-                                               text-xs font-semibold text-red-700
-                                               transition hover:bg-red-100"
+                                        wire:confirm="Hapus lapangan ini?"
                                     >
                                         Hapus
-                                    </button>
+                                    </x-admin.action>
                                 </div>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-6 py-14 text-center">
-                                <div class="mx-auto flex h-14 w-14 items-center
-                                            justify-center rounded-2xl bg-gray-100">
-                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                         class="h-7 w-7 text-gray-400"
-                                         fill="none" viewBox="0 0 24 24"
-                                         stroke="currentColor" stroke-width="1.8">
-                                        <rect x="3" y="3" width="18" height="18" rx="2"/>
-                                        <path stroke-linecap="round" d="M12 3v18M3 12h18"/>
-                                    </svg>
-                                </div>
-                                <h3 class="mt-4 font-semibold text-gray-800">
-                                    Belum ada lapangan
-                                </h3>
-                                <p class="mt-1 text-sm text-gray-500">
-                                    Tambahkan lapangan untuk mulai mengelola jadwal.
-                                </p>
+                            <td colspan="5" class="px-5 py-10 text-center text-gray-500">
+                                Belum ada data lapangan.
                             </td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
+    </div>
 
         {{-- Footer Tabel --}}
         <div class="border-t border-gray-200 bg-gray-50 px-6 py-3">
@@ -159,7 +109,6 @@
                 Total {{ $fields->count() }} lapangan terdaftar.
             </p>
         </div>
-    </div>
 
     {{-- MODAL TAMBAH / EDIT --}}
     @if ($showModal)
@@ -215,7 +164,7 @@
                                            text-sm focus:border-emerald-500
                                            focus:ring-emerald-500"
                                 >
-                                @error('name')
+                                @error('fields_name')
                                     <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
                                 @enderror
                             </div>
