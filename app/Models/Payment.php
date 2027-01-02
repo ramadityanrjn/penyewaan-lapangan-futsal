@@ -26,4 +26,19 @@ class Payment extends Model
     public function refund(): HasOne { 
         return $this->hasOne(Refund::class); 
     }
+    
+    public static function netRevenue($from = null, $to = null): int
+    {
+        $masuk = static::where('status', 'paid')
+            ->when($from, fn ($q) => $q->where('paid_at', '>=', $from))
+            ->when($to, fn ($q) => $q->where('paid_at', '<=', $to))
+            ->sum('amount');
+
+        $keluar = \App\Models\Refund::where('status', 'completed')
+            ->when($from, fn ($q) => $q->where('processed_at', '>=', $from))
+            ->when($to, fn ($q) => $q->where('processed_at', '<=', $to))
+            ->sum('amount');
+
+        return (int) ($masuk - $keluar);
+}
 }

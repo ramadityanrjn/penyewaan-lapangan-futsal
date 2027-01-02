@@ -24,4 +24,11 @@ class Refund extends Model
     public function processor(): BelongsTo { 
         return $this->belongsTo(User::class, 'processed_by'); 
     }
+
+    public function scopeDone($query, $from, $to)
+    {
+        return $query->where('status', 'processed')
+            ->whereDate('processed_at', '>=', $from)
+            ->whereDate('processed_at', '<=', $to);
+    }
 }

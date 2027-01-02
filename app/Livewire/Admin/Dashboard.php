@@ -7,6 +7,7 @@ use App\Models\BookingSlot;
 use App\Models\Field;
 use App\Models\FieldMaintenance;
 use App\Models\Payment;
+use App\Models\Refund;
 use Illuminate\Support\Carbon;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
@@ -22,6 +23,7 @@ class Dashboard extends Component
         Booking::closeFinished();
 
         $todayPayments = Payment::where('status', 'paid')->whereDate('paid_at', today())->get();
+        $todayRefund = (int) Refund::done(today(), today())->sum('amount');
 
         $unpaid = Booking::whereIn('status', self::ACTIVE)
             ->withSum(['payments as paid_total' => fn ($q) => $q->where('status', 'paid')], 'amount')
@@ -29,10 +31,16 @@ class Dashboard extends Component
             ->sum(fn ($b) => max(0, $b->total_price - (int) $b->paid_total));
 
         // grafik pendapatan 7 hari terakhir
-        $chart = collect(range(6, 0))->map(fn ($i) => [
-            'label' => today()->subDays($i)->format('d/m'),
-            'total' => (int) Payment::where('status', 'paid')->whereDate('paid_at', today()->subDays($i))->sum('amount'),
-        ]);
+        $chart = collect(range(6, 0))->map(function ($i) {
+            $day = today()->subDays($i);
+            $masuk = Payment::where('status', 'paid')->whereDate('paid_at', $day)->sum('amount');
+            $keluar = Refund::done($day, $day)->sum('amount');
+
+            return [
+                'label' => $day->format('d/m'),
+                'total' => max(0, (int) ($masuk - $keluar)),
+            ];
+        });
 
         // jam terbanyak dipesan bulan ini
         $popular = Booking::with('field')->whereIn('status', self::ACTIVE)
@@ -46,7 +54,7 @@ class Dashboard extends Component
         return view('livewire.admin.dashboard', [
             'schedule' => Booking::with(['user', 'field'])->whereIn('status', self::ACTIVE)
                 ->whereDate('play_date', today())->orderBy('start_time')->get(),
-            'online' => $todayPayments->whereNull('received_by')->sum('amount'),
+            'online' => $todayPayments->whereNull('received_by')->sum('amount') - $todayRefund,
             'cashier' => $todayPayments->whereNotNull('received_by')->sum('amount'),
             'unpaid' => $unpaid,
             'occupancy' => $this->occupancy(),

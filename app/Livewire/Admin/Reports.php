@@ -6,6 +6,7 @@ use App\Models\Booking;
 use App\Models\Payment;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
+use App\Models\Refund;
 
 #[Layout('components.layouts.admin')]
 class Reports extends Component
@@ -31,14 +32,20 @@ class Reports extends Component
     {
         $this->validate(['from' => ['required', 'date'], 'to' => ['required', 'date', 'after_or_equal:from']]);
         $payments = $this->payments();
+        $refunds = $this->refunds();
 
-        return response()->streamDownload(function () use ($payments) {
+       return response()->streamDownload(function () use ($payments, $refunds) {
             $file = fopen('php://output', 'w');
             fputcsv($file, ['Tanggal', 'Kode', 'Lapangan', 'Metode', 'Jumlah']);
 
             foreach ($payments as $p) {
                 fputcsv($file, [$p->paid_at->format('d/m/Y H:i'), $p->booking->code,
-                    ltrim($p->booking->field->name, '=+@'), $p->method, $p->amount]);
+                    ltrim($p->booking->field->fields_name, '=+@'), $p->method, $p->amount]);
+            }
+
+            foreach ($refunds as $r) {
+                fputcsv($file, [$r->processed_at->format('d/m/Y H:i'), $r->booking->code,
+                    ltrim($r->booking->field->fields_name, '=+@'), 'refund', -$r->amount]);
             }
 
             fclose($file);
@@ -48,6 +55,12 @@ class Reports extends Component
     public function render()
     {
         $payments = $this->payments();
+        $refund = (int) $this->refunds()->sum('amount');
+        $methods = $payments->groupBy('method')->map->sum('amount');
+
+        if ($refund > 0) {
+            $methods->put('refund', -$refund);
+        }
 
         $fields = Booking::with('field')
             ->whereIn('status', ['confirmed', 'checked_in', 'awaiting_settlement', 'completed'])
@@ -62,9 +75,15 @@ class Reports extends Component
             ]);
 
         return view('livewire.admin.reports', [
-            'income' => $payments->sum('amount'),
-            'methods' => $payments->groupBy('method')->map->sum('amount'),
+            'income' => $payments->sum('amount') - $refund,
+            'methods' => $methods,
             'fields' => $fields,
         ]);
+    }
+
+    private function refunds()
+    {
+        return Refund::with('booking.field')->done($this->from, $this->to)
+            ->orderBy('processed_at')->get();
     }
 }
