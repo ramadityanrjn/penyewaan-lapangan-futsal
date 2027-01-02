@@ -88,6 +88,17 @@ class Booking extends Model
         };
     }
 
+    public function canBeCancelled(): bool
+    {
+        return $this->status === 'pending_payment'
+            || ($this->status === 'confirmed' && $this->play_date->isAfter(today()));
+    }
+
+    public function refundEstimate(): int
+    {
+        return max(0, $this->paidAmount() - intdiv($this->dp_amount * 25, 100));
+    }
+
     // tutup booking yang jam mainnya sudah selesai
     public static function closeFinished(): void
     {

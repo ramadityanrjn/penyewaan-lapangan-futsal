@@ -1,6 +1,7 @@
 <div class="space-y-4" wire:poll.30s>
     <h1 class="text-xl font-bold">Daftar Booking</h1>
     <x-admin.flash />
+    <x-input-error :messages="$errors->get('cancel')" />
 
     <div class="flex flex-wrap items-center gap-3">
         <select wire:model.live="status" class="rounded-xl border-gray-300">
@@ -45,6 +46,17 @@
                 @endif
                     @if ($sisa > 0 && in_array($booking->status, ['confirmed', 'checked_in', 'awaiting_settlement']))
                         <button type="button" wire:click="choose({{ $booking->id }})" class="text-[#0E9B63]">Lunasi</button>
+                    @endif
+                    @if ($booking->canBeCancelled())
+                        <button type="button" wire:click="cancel({{ $booking->id }}, false)" wire:confirm="Batalkan atas permintaan customer?" class="text-red-600">Batal</button>
+                    @endif
+
+                    @if (in_array($booking->status, ['pending_payment', 'confirmed']) && ! $booking->play_date->lt(today()))
+                        <button type="button" wire:click="cancel({{ $booking->id }}, true)" wire:confirm="Dibatalkan pengelola dengan refund penuh?" class="text-red-600">Batal Pengelola</button>
+                    @endif
+
+                    @if ($booking->status === 'confirmed' && $booking->play_date->lte(today()))
+                        <button type="button" wire:click="noShow({{ $booking->id }})" wire:confirm="Tandai tidak hadir?" class="text-gray-600">No Show</button>
                     @endif
                 </td>
             </tr>

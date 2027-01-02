@@ -27,6 +27,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/pengguna', Admin\Users::class)->name('users');
     Route::get('/booking', Admin\Bookings::class)->name('bookings');
     Route::get('/pembayaran', Admin\Payments::class)->name('payments');
+    Route::get('/refund', Admin\Refunds::class)->name('refunds');
     Route::get('/laporan', Admin\Reports::class)->name('reports');
 });
 

@@ -9,6 +9,7 @@ use Livewire\Attributes\Layout;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
+use App\Services\CancellationService;
 
 #[Layout('components.layouts.admin')]
 class Bookings extends Component
@@ -84,6 +85,18 @@ class Bookings extends Component
         });
 
         $this->payingId = null;
+    }
+
+    public function cancel(int $id, bool $byVenue, CancellationService $service): void
+    {
+        $service->cancel($id, $byVenue);
+        session()->flash('success', 'Booking dibatalkan.');
+    }
+
+    public function noShow(int $id, CancellationService $service): void
+    {
+        $service->noShow($id);
+        session()->flash('success', 'Booking ditandai tidak hadir.');
     }
 
     public function render()

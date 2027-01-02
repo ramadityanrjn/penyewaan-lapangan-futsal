@@ -3,6 +3,7 @@
         ['admin.dashboard', 'Dashboard', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],
         ['admin.bookings', 'Bookings', 'M8 3v4M16 3v4M4 9h16M4 5h16v16H4z'],
         ['admin.payments', 'Pembayaran', 'M3 6h18v12H3zM3 10h18'],
+        ['admin.refunds', 'Refunds', 'M3 10h11a5 5 0 010 10H9M3 10l5-5M3 10l5 5'],
         ['admin.fields', 'Fields', 'M4 5h16v14H4zM12 5v14'],
         ['admin.closures', 'Maintenance', 'M14.7 6.3a4 4 0 00-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 005.4-5.4l-2.5 2.5-3-3z'],
         ['admin.users', 'Users', 'M12 11a4 4 0 100-8 4 4 0 000 8zM4 21v-2a4 4 0 014-4h8a4 4 0 014 4v2'],
